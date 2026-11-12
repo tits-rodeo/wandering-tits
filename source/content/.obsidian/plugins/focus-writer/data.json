@@ -1,0 +1,11 @@
+{
+  "textColor": "#4c9532",
+  "backgroundColor": "#000000",
+  "lineWidth": 140,
+  "fontSize": 20,
+  "showTitle": true,
+  "showScrollbar": true,
+  "showBorders": true,
+  "blackoutOtherScreens": false,
+  "followNativeFullscreen": true
+}

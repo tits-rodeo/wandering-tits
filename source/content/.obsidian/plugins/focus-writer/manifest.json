@@ -1,0 +1,9 @@
+{
+    "id": "focus-writer",
+    "name": "Focus Writer",
+    "description": "Distraction-free writing mode. Rides on native fullscreen (F11): the active note fills the screen, all UI and theme styling is suppressed, and other monitors go black.",
+    "version": "1.0.0",
+    "minAppVersion": "1.4.0",
+    "author": "saltybrackets",
+    "isDesktopOnly": true
+}
