@@ -1,0 +1,159 @@
+/* All rules are scoped to body.focus-writer-active, so nothing applies outside the mode. */
+
+body.focus-writer-active {
+	--fw-muted: color-mix(in srgb, var(--fw-text) 60%, var(--fw-bg));
+	--fw-faint: color-mix(in srgb, var(--fw-text) 35%, var(--fw-bg));
+
+	--background-primary: var(--fw-bg);
+	--background-primary-alt: var(--fw-bg);
+	--background-secondary: var(--fw-bg);
+	--background-secondary-alt: var(--fw-bg);
+
+	--text-normal: var(--fw-text);
+	--text-muted: var(--fw-muted);
+	--text-faint: var(--fw-faint);
+	--text-accent: var(--fw-text);
+	--text-accent-hover: var(--fw-text);
+	--text-selection: color-mix(in srgb, var(--fw-text) 25%, transparent);
+	--caret-color: var(--fw-text);
+
+	--link-color: var(--fw-text);
+	--link-color-hover: var(--fw-text);
+	--link-external-color: var(--fw-text);
+	--link-external-color-hover: var(--fw-text);
+	--link-unresolved-color: var(--fw-text);
+	--link-unresolved-opacity: 1;
+
+	--h1-color: var(--fw-text);
+	--h2-color: var(--fw-text);
+	--h3-color: var(--fw-text);
+	--h4-color: var(--fw-text);
+	--h5-color: var(--fw-text);
+	--h6-color: var(--fw-text);
+	--bold-color: var(--fw-text);
+	--italic-color: var(--fw-text);
+
+	--hr-color: var(--fw-faint);
+	--blockquote-border-color: var(--fw-faint);
+	--list-marker-color: var(--fw-muted);
+	--code-background: color-mix(in srgb, var(--fw-text) 8%, var(--fw-bg));
+	--code-normal: var(--fw-text);
+
+	--font-text-size: var(--fw-font-size);
+
+	/* Total text column width (incl. border padding/lines) and scrollbar gutter. */
+	--fw-col: var(--fw-width);
+	--fw-sb: 0px;
+	--fw-sb-gap: 0px;
+	--file-line-width: var(--fw-width);
+
+	background-color: var(--fw-bg) !important;
+}
+
+/* Hide every piece of app chrome. visibility (not display) keeps the layout untouched. */
+body.focus-writer-active .titlebar,
+body.focus-writer-active .app-container {
+	visibility: hidden;
+}
+
+/* The active note, pinned over the whole window. */
+body.focus-writer-active .workspace-leaf.focus-writer-target {
+	visibility: visible;
+	position: fixed !important;
+	inset: 0;
+	width: auto !important;
+	height: auto !important;
+	z-index: var(--layer-cover);
+	background-color: var(--fw-bg);
+	border: none;
+}
+
+body.focus-writer-active .focus-writer-target .view-header,
+body.focus-writer-active .focus-writer-target .view-actions,
+body.focus-writer-active .focus-writer-target .metadata-container,
+body.focus-writer-active .focus-writer-target .embedded-backlinks,
+body.focus-writer-active .focus-writer-target .cm-gutters,
+body.focus-writer-active .focus-writer-target .workspace-leaf-resize-handle,
+body.focus-writer-active:not(.focus-writer-show-title) .focus-writer-target .inline-title {
+	display: none !important;
+}
+
+body.focus-writer-active .focus-writer-target .workspace-leaf-content,
+body.focus-writer-active .focus-writer-target .view-content {
+	background-color: var(--fw-bg);
+	padding: 0;
+}
+
+/* Centered text column. */
+body.focus-writer-active .focus-writer-target .cm-sizer,
+body.focus-writer-active .focus-writer-target .markdown-preview-sizer {
+	max-width: var(--fw-col) !important;
+	margin-inline: auto !important;
+	padding-top: 0.5em;
+	padding-bottom: 40vh;
+}
+
+/* Scroller is exactly column + scrollbar wide, so the scrollbar sits on the right margin. */
+body.focus-writer-active .focus-writer-target .cm-scroller,
+body.focus-writer-active .focus-writer-target .markdown-preview-view {
+	width: min(100%, calc(var(--fw-col) + var(--fw-sb-gap) + var(--fw-sb))) !important;
+	margin-inline: auto;
+	align-self: center;
+	/* No top padding: sticky elements pin to the padding edge, which left the title floating below the top. */
+	padding: 0 var(--fw-sb-gap) 0 0 !important;
+}
+
+/* Pinned title: its own padding replaces the column's top spacing, so it never shifts. */
+body.focus-writer-active.focus-writer-show-title .focus-writer-target .cm-sizer,
+body.focus-writer-active.focus-writer-show-title .focus-writer-target .markdown-preview-sizer {
+	padding-top: 0;
+}
+
+body.focus-writer-active.focus-writer-show-title .focus-writer-target .cm-sizer > .inline-title,
+body.focus-writer-active.focus-writer-show-title .focus-writer-target .markdown-preview-sizer > .mod-header {
+	position: sticky;
+	top: 0;
+	z-index: 2;
+	background-color: var(--fw-bg);
+	padding-block: 0.5em;
+}
+
+/* Scrollbar: hidden unless enabled. */
+body.focus-writer-active:not(.focus-writer-show-scrollbar) .focus-writer-target .cm-scroller,
+body.focus-writer-active:not(.focus-writer-show-scrollbar) .focus-writer-target .markdown-preview-view {
+	scrollbar-width: none;
+}
+
+body.focus-writer-active:not(.focus-writer-show-scrollbar) .focus-writer-target ::-webkit-scrollbar {
+	display: none;
+}
+
+body.focus-writer-active.focus-writer-show-scrollbar {
+	--fw-sb: var(--scrollbar-width, 12px);
+	--fw-sb-gap: 12px;
+	--scrollbar-bg: transparent;
+	--scrollbar-thumb-bg: var(--fw-faint);
+	--scrollbar-active-thumb-bg: var(--fw-muted);
+}
+
+/* Border lines. Padding uses rem (not ch) so the title, with its larger font, can match it exactly. */
+body.focus-writer-active.focus-writer-show-borders {
+	--fw-border-pad: 1.5rem;
+	--fw-col: calc(var(--fw-width) + 2 * var(--fw-border-pad) + 2px);
+}
+
+body.focus-writer-active.focus-writer-show-borders .focus-writer-target .cm-sizer,
+body.focus-writer-active.focus-writer-show-borders .focus-writer-target .markdown-preview-sizer {
+	box-sizing: border-box;
+	padding-inline: var(--fw-border-pad);
+	border-inline: 1px solid var(--fw-text);
+	min-height: 100%;
+}
+
+/* Title separator, stretched out to meet the side lines. */
+body.focus-writer-active.focus-writer-show-borders.focus-writer-show-title .focus-writer-target .cm-sizer > .inline-title,
+body.focus-writer-active.focus-writer-show-borders.focus-writer-show-title .focus-writer-target .markdown-preview-sizer > .mod-header {
+	margin-inline: calc(-1 * var(--fw-border-pad));
+	padding-inline: var(--fw-border-pad);
+	border-bottom: 1px solid var(--fw-text);
+}
