@@ -6,6 +6,6 @@
   "showTitle": true,
   "showScrollbar": true,
   "showBorders": true,
-  "blackoutOtherScreens": false,
+  "blackoutOtherScreens": true,
   "followNativeFullscreen": true
 }

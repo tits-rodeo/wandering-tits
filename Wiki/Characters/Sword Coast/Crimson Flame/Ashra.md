@@ -1,9 +1,15 @@
 ---
-publish: false
+publish: true
 tags:
   - wandering-tits
 ---
 Elder sister, she hates [[Azhura]] for her relation to [[Valraxis]] and is the main one in charge of hunting her down. Daughter of Skaerth and [[Pyravyl]], closely aligned with her full sister [[Infernia]]. Received a share of Azhura's confiscated hoard after her escape.
+
+A red dragon and high noble of the [[Crimson Flame]], Ashra built her standing at court as a negotiator, not a brawler. Words, custom, and public spectacle are her weapons of choice, and she wields them with real skill. She bullied and punished Azhura throughout their shared upbringing.
+
+Whenever Skaerth confined Azhura, Ashra had her pulled from her chains, dressed as a servant, and made to wait on her, punishing her whatever she did. During the drow negotiations she tricked Azhura into drinking foul tea, humiliating her in front of the whole banquet. She fears their father's displeasure as much as anyone, and has spent most of her life making sure he sees her as useful and loyal.
+
+During the Feast Below, she forced Azhura back into a costume tied to an old public failure to disgrace her in front of the court. The plan backfired: Azhura's composure under it read as strength, not shame. During the Siege of the Deep Gate, she quietly redirected the observers and reinforcements that should have reached Azhura's territory in time. Valraxis later confirmed it to Azhura.
 
 ## (DM Only) Character
 
